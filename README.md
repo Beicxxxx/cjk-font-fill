@@ -22,7 +22,8 @@ python3 common/find_unencoded.py cfg.json merged.ttf refdir outdir        # 未�
 python3 common/find_compat.py    cfg.json merged.ttf refdir outdir        # 兼容表意字候选
 python3 common/fix_duplicates.py cfg.json refdir out.json merged.ttf      # UCS 重複漢字（remap 人工确认，alias 自动）
 python3 western/build_western.py stage1.ttf out.ttf NotoSans-VF.ttf report.json
-python3 common/prune_unused.py out.ttf final.ttf                          # 只删用不到的字形，未编码但被 GSUB/IVS/部件引用的保留
+python3 common/prune_unused.py out.ttf pruned.ttf                         # 只删用不到的字形，未编码但被 GSUB/IVS/部件引用的保留
+python3 common/time_colon.py pruned.ttf final.ttf                         # 时间写法：数字间冒号上下居中（calt，各字重实测）
 ```
 
 配置里的字体路径相对于运行时的当前目录。
