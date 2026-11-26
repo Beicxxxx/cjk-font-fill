@@ -1,0 +1,5 @@
+out/
+*.ttf
+*.otf
+*.woff*
+__pycache__/
